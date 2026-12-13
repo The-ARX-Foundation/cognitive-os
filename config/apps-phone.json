@@ -4,7 +4,12 @@
     "browser": {
       "fdroid": "org.mozilla.fennec_fdroid",
       "name": "Firefox (F-Droid)",
-      "note": "IronFox if available, otherwise Fennec. No Chrome."
+      "note": "IronFox if available, otherwise Fennec. No Chrome.",
+      "extensions": [
+        { "name": "LeechBlock NG", "id": "{a6c4a591-f1b2-4f03-b3ff-767e5bedf4e7}", "note": "Site blocker — preconfigured to block shorts, social, gambling. Import config from config/leechblock-config.json" },
+        { "name": "AdNauseam", "id": "adnauseam@rednoise.org", "note": "Ad blocker + ad obfuscator — clicks ads silently to pollute tracking profiles" },
+        { "name": "Privacy Badger", "id": "jid1-MnnxcxisBPnSXQ@jetpack", "note": "Tracker blocker" }
+      ]
     },
     "keyboard": {
       "fdroid": "org.futo.voiceinput",
