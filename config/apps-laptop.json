@@ -1,0 +1,51 @@
+{
+  "_comment": "Laptop package list for Debian/Mint provisioning.",
+  "install": {
+    "essential": [
+      "firefox-esr",
+      "libreoffice-calc",
+      "libreoffice-writer",
+      "libreoffice-impress",
+      "thunderbird",
+      "keepassxc",
+      "vlc",
+      "gimp",
+      "simple-scan",
+      "evince",
+      "gnome-calculator",
+      "gnome-clocks",
+      "file-roller"
+    ],
+    "productivity": [
+      "focuswriter",
+      "redshift",
+      "gnome-todo"
+    ],
+    "system": [
+      "ufw",
+      "tlp",
+      "powertop",
+      "htop",
+      "inxi",
+      "neofetch",
+      "curl",
+      "git"
+    ],
+    "flatpak": [
+      "org.signal.Signal",
+      "org.onlyoffice.desktopeditors"
+    ]
+  },
+  "remove": [
+    "rhythmbox",
+    "transmission-gtk",
+    "hexchat",
+    "pix",
+    "celluloid"
+  ],
+  "firefox_extensions": {
+    "_comment": "Pre-install via policies.json",
+    "ublock_origin": "uBlock0@raymondhill.net",
+    "privacy_badger": "jid1-MnnxcxisBPnSXQ@jetpack"
+  }
+}

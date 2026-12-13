@@ -1,0 +1,84 @@
+{
+  "_comment": "Region-specific resource links. Add locales as needed.",
+  "nz": {
+    "jobs": [
+      { "name": "SEEK NZ", "url": "https://www.seek.co.nz/", "desc": "Job search" },
+      { "name": "Trade Me Jobs", "url": "https://www.trademe.co.nz/a/jobs", "desc": "NZ marketplace jobs" },
+      { "name": "Work and Income", "url": "https://www.workandincome.govt.nz/", "desc": "Government employment support" },
+      { "name": "Careers NZ", "url": "https://www.careers.govt.nz/", "desc": "Career planning and guidance" }
+    ],
+    "services": [
+      { "name": "Citizens Advice Bureau", "url": "https://www.cab.org.nz/", "desc": "Free legal and general advice" },
+      { "name": "0800 HUNGRY", "url": "tel:0800486479", "desc": "Food bank referral" },
+      { "name": "Need to Talk? 1737", "url": "tel:1737", "desc": "Free mental health support" },
+      { "name": "Healthline", "url": "tel:0800611116", "desc": "Health advice 24/7" },
+      { "name": "Tenancy Services", "url": "https://www.tenancy.govt.nz/", "desc": "Renting rights and disputes" },
+      { "name": "Community Law", "url": "https://communitylaw.org.nz/", "desc": "Free legal help" }
+    ],
+    "education": [
+      { "name": "Open Polytechnic", "url": "https://www.openpolytechnic.ac.nz/", "desc": "Free/low-cost online study" },
+      { "name": "Te Kete Ipurangi", "url": "https://www.tki.org.nz/", "desc": "NZ education resources" },
+      { "name": "Digital Wings", "url": "https://www.digitalinclusion.nz/", "desc": "Digital literacy programmes" },
+      { "name": "Code Avengers", "url": "https://www.codeavengers.com/", "desc": "NZ-based learn-to-code" }
+    ],
+    "finance": [
+      { "name": "Sorted", "url": "https://sorted.org.nz/", "desc": "Budgeting and financial literacy" },
+      { "name": "MoneyTalks", "url": "tel:0800345123", "desc": "Free financial helpline" },
+      { "name": "Budget Advisory", "url": "https://www.moneytalks.co.nz/", "desc": "Free budget advice" }
+    ]
+  },
+  "us": {
+    "jobs": [
+      { "name": "Indeed", "url": "https://www.indeed.com/", "desc": "Job search" },
+      { "name": "USAJobs", "url": "https://www.usajobs.gov/", "desc": "Federal government jobs" },
+      { "name": "CareerOneStop", "url": "https://www.careeronestop.org/", "desc": "DOL career resources" },
+      { "name": "Utah Jobs", "url": "https://jobs.utah.gov/", "desc": "Utah Department of Workforce Services" }
+    ],
+    "services": [
+      { "name": "211 (call or text)", "url": "tel:211", "desc": "Community services referral — food, shelter, healthcare" },
+      { "name": "988 Suicide & Crisis", "url": "tel:988", "desc": "Mental health crisis line (call or text)" },
+      { "name": "Switchpoint CRC", "url": "https://switchpointcrc.org/", "desc": "St. George community resource center — shelter, case management, employment support" },
+      { "name": "FindHelp.org", "url": "https://www.findhelp.org/", "desc": "Search local services by ZIP code" },
+      { "name": "SAMHSA Helpline", "url": "tel:18006624357", "desc": "Substance abuse and mental health referrals (1-800-662-4357)" }
+    ],
+    "education": [
+      { "name": "Code the Dream", "url": "https://www.codethedream.org/", "desc": "Free software development training" },
+      { "name": "Khan Academy", "url": "https://www.khanacademy.org/", "desc": "Free education — math, science, computing" },
+      { "name": "FreeCodeCamp", "url": "https://www.freecodecamp.org/", "desc": "Learn to code free" },
+      { "name": "GCFGlobal", "url": "https://edu.gcfglobal.org/", "desc": "Free digital literacy, job skills, math" }
+    ],
+    "finance": [
+      { "name": "MyMoney.gov", "url": "https://www.mymoney.gov/", "desc": "Federal financial literacy" },
+      { "name": "NFCC", "url": "https://www.nfcc.org/", "desc": "Free credit counseling and debt management" },
+      { "name": "Benefits.gov", "url": "https://www.benefits.gov/", "desc": "Find government benefits you qualify for" }
+    ],
+    "library": [
+      { "name": "Washington County Library", "url": "https://library.washco.utah.gov/", "desc": "Local library — free card, wifi, computers, books" },
+      { "name": "Libby (OverDrive)", "url": "https://www.overdrive.com/apps/libby", "desc": "Free ebooks & audiobooks with library card" },
+      { "name": "Project Gutenberg", "url": "https://www.gutenberg.org/", "desc": "70,000+ free ebooks — no card needed" },
+      { "name": "Open Library", "url": "https://openlibrary.org/", "desc": "Borrow digital books free — Internet Archive" }
+    ],
+    "housing": [
+      { "name": "HUD Resource Locator", "url": "https://resources.hud.gov/", "desc": "Find local housing help by ZIP" },
+      { "name": "National Low Income Housing", "url": "https://nlihc.org/rental-assistance", "desc": "Rental assistance programs" },
+      { "name": "Utah Housing Corp", "url": "https://utahhousingcorp.org/", "desc": "Utah housing assistance programs" },
+      { "name": "2-1-1 Housing", "url": "https://www.211.org/get-help/housing", "desc": "Emergency shelter and housing search" }
+    ],
+    "health": [
+      { "name": "FindAHealthCenter.hrsa.gov", "url": "https://findahealthcenter.hrsa.gov/", "desc": "Free/sliding-scale clinics near you" },
+      { "name": "Healthcare.gov", "url": "https://www.healthcare.gov/", "desc": "Marketplace insurance — check if you qualify for free coverage" },
+      { "name": "Medicaid (Utah)", "url": "https://medicaid.utah.gov/", "desc": "Free health coverage if eligible" },
+      { "name": "NeedyMeds", "url": "https://www.needymeds.org/", "desc": "Prescription drug assistance programs" }
+    ],
+    "legal": [
+      { "name": "Utah Legal Services", "url": "https://www.utahlegalservices.org/", "desc": "Free civil legal help for low-income" },
+      { "name": "LawHelp.org", "url": "https://www.lawhelp.org/ut", "desc": "Find free legal aid in your area" },
+      { "name": "Court Self-Help (Utah)", "url": "https://www.utcourts.gov/en/self-help.html", "desc": "Court forms, guides, self-representation" }
+    ],
+    "transportation": [
+      { "name": "SunTran (St. George)", "url": "https://www.sgcity.org/suntran/", "desc": "Local bus routes and schedules" },
+      { "name": "Ride United", "url": "https://www.unitedway.org/our-impact/featured-programs/ride-united-2-1-1", "desc": "Free/reduced rides through United Way" },
+      { "name": "Google Flights", "url": "https://www.google.com/travel/flights", "desc": "Compare cheap flights" }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Started — Your Phone</title>
+<style>
+  :root { --bg: #f5f5f0; --fg: #1a1a1a; --accent: #2d6a4f; --card: #ffffff; --muted: #666; --border: #e0e0d8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; padding: 16px; max-width: 480px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+  .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
+  .card h2 { font-size: 1.1rem; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .card p, .card li { font-size: 0.95rem; }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--accent); color: white; border-radius: 50%; font-size: 0.85rem; font-weight: bold; flex-shrink: 0; }
+  .tip { background: #edf6f0; border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 0.9rem; }
+  .replaces { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+  .section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 24px 0 8px; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); }
+  details { margin-top: 8px; }
+  details summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; color: var(--accent); }
+  details > div { padding: 8px 0 0 4px; }
+</style>
+</head>
+<body>
+
+<h1>Welcome to your phone</h1>
+<p class="subtitle">This device has been set up to help you focus on what matters. Here's how everything works.</p>
+
+<div class="section-label">The Basics</div>
+
+<div class="card">
+  <h2><span class="num">1</span> No Google Play — that's intentional</h2>
+  <p>This phone uses <strong>F-Droid</strong> instead of the Google Play Store. F-Droid is a free, open-source app store with no tracking, no ads, and no account required.</p>
+  <div class="tip">Look for the F-Droid app in your app drawer. It has a blue robot icon.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">2</span> How to install apps from F-Droid</h2>
+  <ul>
+    <li>Open <strong>F-Droid</strong></li>
+    <li>On first launch, tap <strong>"Update repos"</strong> — this takes about a minute</li>
+    <li>Use the search bar to find apps by name</li>
+    <li>Tap <strong>Install</strong> — if asked to allow installs from this source, tap <strong>Allow</strong></li>
+  </ul>
+  <div class="tip">You only need to update repos once. After that, it works just like any app store.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">3</span> Your new apps</h2>
+  <p>These replace the usual apps you might be used to. They do the same things, just without tracking you.</p>
+  <ul>
+    <li><strong>Fossify Gallery</strong> — photos &amp; videos <span class="replaces">(replaces Google Photos)</span></li>
+    <li><strong>Fossify Contacts</strong> — address book <span class="replaces">(replaces Samsung/Google Contacts)</span></li>
+    <li><strong>Fossify Calendar</strong> — events &amp; reminders <span class="replaces">(replaces Google Calendar)</span></li>
+    <li><strong>Fossify File Manager</strong> — browse your files <span class="replaces">(replaces Samsung My Files)</span></li>
+    <li><strong>Fossify Clock</strong> — alarms &amp; timer <span class="replaces">(replaces Samsung Clock)</span></li>
+    <li><strong>Fossify Notes</strong> — quick notes <span class="replaces">(replaces Samsung Notes)</span></li>
+    <li><strong>Firefox</strong> — web browser <span class="replaces">(replaces Chrome/Samsung Internet)</span></li>
+    <li><strong>FlorisBoard</strong> — keyboard <span class="replaces">(replaces Samsung Keyboard)</span></li>
+    <li><strong>OsmAnd</strong> — offline maps &amp; navigation <span class="replaces">(replaces Google Maps)</span></li>
+  </ul>
+  <details>
+    <summary>How do I install these?</summary>
+    <div>Open F-Droid, search for each app name, and tap Install. We recommend starting with Firefox, Fossify Gallery, and Fossify Contacts.</div>
+  </details>
+</div>
+
+<div class="section-label">Tips &amp; Tricks</div>
+
+<div class="card">
+  <h2>Setting your default apps</h2>
+  <p>After installing new apps, make them the defaults:</p>
+  <ul>
+    <li><strong>Settings → Apps → Default apps</strong></li>
+    <li>Set Firefox as your <strong>Browser</strong></li>
+    <li>Set FlorisBoard as your <strong>Keyboard</strong> (Settings → General Management → Keyboard list)</li>
+    <li>Set Fossify Gallery as your <strong>Gallery</strong></li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Using Firefox</h2>
+  <ul>
+    <li>Your <strong>Resources</strong> page is saved on this phone — open it from your files or set it as your homepage</li>
+    <li>To set a homepage: Firefox menu (⋮) → Settings → Home → Homepage → Custom URL → type <code>file:///sdcard/Resources.html</code></li>
+    <li>Firefox has a built-in ad blocker — it's already more private than Chrome</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Using OsmAnd (Maps)</h2>
+  <ul>
+    <li>OsmAnd works <strong>offline</strong> — download your area's map first</li>
+    <li>Open OsmAnd → Menu → Download maps → search your state/region</li>
+    <li>Once downloaded, maps and navigation work without internet</li>
+  </ul>
+  <div class="tip">Offline maps are great if you don't always have cell service.</div>
+</div>
+
+<div class="card">
+  <h2>FlorisBoard keyboard</h2>
+  <ul>
+    <li>After installing, go to <strong>Settings → General Management → Keyboard list and default</strong></li>
+    <li>Toggle <strong>FlorisBoard</strong> on, then set it as default</li>
+    <li>It doesn't send your typing anywhere — unlike some keyboards that collect data</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Night mode &amp; screen settings</h2>
+  <p>Your phone has been set up with:</p>
+  <ul>
+    <li><strong>Night light</strong> (warm screen) from 8 PM – 7 AM — easier on your eyes</li>
+    <li><strong>Screen timeout</strong> at 60 seconds — saves battery</li>
+    <li>To adjust: <strong>Settings → Display</strong></li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Staying organized</h2>
+  <ul>
+    <li><strong>Goodtime</strong> — a focus timer (Pomodoro). Great for job applications, studying, or any task. Set 25-minute blocks with breaks.</li>
+    <li><strong>My Expenses</strong> — simple budget tracking. No sign-up needed.</li>
+    <li><strong>Fossify Calendar</strong> — keep track of appointments, interviews, and deadlines. No Google account needed.</li>
+  </ul>
+</div>
+
+<div class="section-label">Good to Know</div>
+
+<div class="card">
+  <h2>What's different about this phone</h2>
+  <ul>
+    <li><strong>No social media apps</strong> — this is intentional. Social media is designed to be addictive. If you need to check social media, use the browser — it's less habit-forming.</li>
+    <li><strong>No Google account required</strong> — everything on this phone works without signing into Google.</li>
+    <li><strong>Your data stays on your phone</strong> — these apps don't upload your info to the cloud.</li>
+    <li><strong>It's yours to use</strong> — this phone was set up for you to help you get things done.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Need help?</h2>
+  <p>Check the <strong>Resources</strong> file on this phone for local services, job boards, crisis lines, and free learning resources.</p>
+  <p style="margin-top: 8px;">Open your file manager and look for <strong>Resources.html</strong> — or open it in Firefox.</p>
+</div>
+
+<div class="footer">
+  <p>Cognitive OS — intentional tech for real life</p>
+</div>
+
+</body>
+</html>
