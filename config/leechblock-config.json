@@ -1,0 +1,60 @@
+{
+  "_comment": "LeechBlock NG import config — blocks addictive short-form content and social media. Import via LeechBlock settings > Import.",
+  "sets": {
+    "1": {
+      "name": "Doom Scroll Blocker",
+      "urls": [
+        "youtube.com/shorts",
+        "youtube.com/shorts/*",
+        "tiktok.com",
+        "tiktok.com/*",
+        "instagram.com/reels",
+        "instagram.com/reels/*",
+        "facebook.com/reel",
+        "facebook.com/reel/*",
+        "facebook.com/watch",
+        "facebook.com/watch/*",
+        "snapchat.com/spotlight",
+        "snapchat.com/spotlight/*",
+        "reddit.com/r/popular",
+        "reddit.com/r/all",
+        "x.com",
+        "twitter.com"
+      ],
+      "times": "0000-2400",
+      "days": "1234567",
+      "block_message": "This content is blocked. Try something from your Resources page instead.",
+      "prevent_deleting": true
+    },
+    "2": {
+      "name": "Gambling & Betting",
+      "urls": [
+        "*.bet",
+        "*.casino",
+        "draftkings.com",
+        "fanduel.com",
+        "bovada.lv",
+        "betonline.ag"
+      ],
+      "times": "0000-2400",
+      "days": "1234567",
+      "block_message": "Gambling sites are blocked on this device.",
+      "prevent_deleting": true
+    },
+    "3": {
+      "name": "Adult Content",
+      "urls": [
+        "pornhub.com",
+        "xvideos.com",
+        "xhamster.com",
+        "onlyfans.com",
+        "xnxx.com",
+        "redtube.com"
+      ],
+      "times": "0000-2400",
+      "days": "1234567",
+      "block_message": "This content is blocked on this device.",
+      "prevent_deleting": true
+    }
+  }
+}

@@ -122,6 +122,14 @@ cat > /tmp/cognitive-os-policies.json << 'POLICY'
       "jid1-MnnxcxisBPnSXQ@jetpack": {
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/privacy-badger17/latest.xpi",
         "installation_mode": "force_installed"
+      },
+      "{a6c4a591-f1b2-4f03-b3ff-767e5bedf4e7}": {
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/leechblock-ng/latest.xpi",
+        "installation_mode": "force_installed"
+      },
+      "adnauseam@rednoise.org": {
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/adnauseam/latest.xpi",
+        "installation_mode": "force_installed"
       }
     },
     "Homepage": {
@@ -153,7 +161,7 @@ POLICY
 sed "s/USER/$TARGET_USER/g" /tmp/cognitive-os-policies.json > /tmp/cognitive-os-policies-final.json
 run cp /tmp/cognitive-os-policies-final.json "$FIREFOX_POLICY_DIR/policies.json"
 rm -f /tmp/cognitive-os-policies.json /tmp/cognitive-os-policies-final.json
-log "  Firefox policies installed (uBlock Origin, Privacy Badger, tracking protection)"
+log "  Firefox policies installed (uBlock Origin, Privacy Badger, LeechBlock NG, AdNauseam, tracking protection)"
 
 echo ""
 
