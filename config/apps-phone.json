@@ -1,0 +1,141 @@
+{
+  "_comment": "Phone app whitelist. F-Droid package IDs where available, fallback APK URLs.",
+  "install": {
+    "browser": {
+      "fdroid": "org.mozilla.fennec_fdroid",
+      "name": "Firefox (F-Droid)",
+      "note": "IronFox if available, otherwise Fennec. No Chrome."
+    },
+    "keyboard": {
+      "fdroid": "org.futo.voiceinput",
+      "alt": "dev.patrickgold.florisboard",
+      "name": "FlorisBoard or FUTO Voice",
+      "note": "Privacy-respecting keyboard. No Gboard."
+    },
+    "files": {
+      "fdroid": "org.fossify.filemanager",
+      "alt": "me.zhanghai.android.files",
+      "name": "Fossify File Manager",
+      "note": "Local file management"
+    },
+    "maps": {
+      "fdroid": "net.osmand.plus",
+      "alt": "app.organicmaps",
+      "name": "OsmAnd or Organic Maps",
+      "note": "Offline-first maps. Download NZ/region map on provision."
+    },
+    "calculator": {
+      "fdroid": "org.fossify.calculator",
+      "name": "Fossify Calculator"
+    },
+    "clock": {
+      "fdroid": "org.fossify.clock",
+      "name": "Fossify Clock",
+      "note": "Alarms, timer, stopwatch"
+    },
+    "notes": {
+      "fdroid": "org.fossify.notes",
+      "name": "Fossify Notes",
+      "note": "Offline note-taking"
+    },
+    "pdf": {
+      "fdroid": "com.gsnathan.pdfviewer",
+      "name": "PDF Viewer Plus",
+      "note": "View resumes, documents"
+    },
+    "fdroid_store": {
+      "url": "https://f-droid.org/F-Droid.apk",
+      "name": "F-Droid",
+      "note": "FOSS app store. Install first, use for everything else."
+    },
+    "focus_timer": {
+      "fdroid": "com.apps.adrcotfas.goodtime",
+      "name": "Goodtime (Pomodoro)",
+      "note": "Focus/productivity timer"
+    },
+    "budget": {
+      "fdroid": "org.totschnig.myexpenses",
+      "name": "My Expenses",
+      "note": "Budget tracking, offline"
+    },
+    "aurora_store": {
+      "fdroid": "com.aurora.store",
+      "name": "Aurora Store",
+      "note": "Anonymous Play Store frontend — no Google account needed. Replaces Google Play."
+    },
+    "password_manager": {
+      "fdroid": "com.kunzisoft.keepass.libre",
+      "name": "KeePassDX",
+      "note": "Offline password manager — secure all new accounts"
+    },
+    "email": {
+      "fdroid": "com.fsck.k9",
+      "name": "K-9 Mail (Thunderbird)",
+      "note": "Email client — works with any provider, no Gmail needed"
+    },
+    "document_scanner": {
+      "fdroid": "com.todobom.opennotescanner",
+      "name": "Open Note Scanner",
+      "note": "Scan IDs, paperwork, receipts with the camera"
+    },
+    "weather": {
+      "fdroid": "org.breezyweather",
+      "name": "Breezy Weather",
+      "note": "Weather without tracking or ads"
+    },
+    "markdown_notes": {
+      "fdroid": "net.gsantner.markor",
+      "name": "Markor",
+      "note": "To-do lists, checklists, longer notes"
+    },
+    "gallery": {
+      "fdroid": "org.fossify.gallery",
+      "name": "Fossify Gallery",
+      "note": "Photo/video gallery — replaces Google Photos"
+    },
+    "contacts": {
+      "fdroid": "org.fossify.contacts",
+      "name": "Fossify Contacts",
+      "note": "Address book — replaces Samsung/Google Contacts"
+    },
+    "calendar": {
+      "fdroid": "org.fossify.calendar",
+      "name": "Fossify Calendar",
+      "note": "Events and reminders — no Google account needed"
+    }
+  },
+  "remove": {
+    "_comment": "Packages to disable/uninstall. Stock Android bloat.",
+    "social_media": [
+      "com.facebook.katana",
+      "com.facebook.orca",
+      "com.instagram.android",
+      "com.zhiliaoapp.musically",
+      "com.snapchat.android",
+      "com.twitter.android"
+    ],
+    "google_bloat": [
+      "com.google.android.youtube",
+      "com.google.android.apps.youtube.music",
+      "com.google.android.apps.magazines",
+      "com.google.android.videos",
+      "com.google.android.apps.tachyon",
+      "com.google.android.apps.docs",
+      "com.google.ar.core"
+    ],
+    "samsung_bloat": [
+      "com.samsung.android.app.spage",
+      "com.samsung.android.game.gamehome",
+      "com.samsung.android.game.gametools",
+      "com.samsung.android.mobileservice",
+      "com.samsung.android.app.watchmanagerstub",
+      "com.samsung.android.ardrawing",
+      "com.samsung.android.aremoji",
+      "com.samsung.android.voc"
+    ],
+    "gambling_shopping": [
+      "com.android.vending.billing.InAppBillingService",
+      "com.sec.android.app.billing"
+    ]
+  }
+}

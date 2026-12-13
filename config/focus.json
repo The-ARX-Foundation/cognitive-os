@@ -1,0 +1,57 @@
+{
+  "_comment": "Digital wellbeing and focus settings applied via ADB.",
+  "screen": {
+    "timeout_ms": 60000,
+    "brightness_mode": "auto",
+    "night_light": {
+      "enabled": true,
+      "start_hour": 20,
+      "end_hour": 7,
+      "temperature": 3200
+    },
+    "grayscale_schedule": {
+      "_comment": "Grayscale after 9pm reduces dopamine-driven phone use.",
+      "enabled": true,
+      "start_hour": 21,
+      "end_hour": 6
+    },
+    "_night_light_note": "INFERRED: night_display_custom_{start,end}_time may need milliseconds since midnight, not hour*60. Samsung OneUI may ignore AOSP night_display keys entirely (uses its own blue light filter). Verify on S10e with: adb shell settings get secure night_display_custom_start_time"
+  },
+  "notifications": {
+    "dnd_schedule": {
+      "enabled": true,
+      "start_hour": 22,
+      "end_hour": 7,
+      "allow_calls": true,
+      "allow_repeat_callers": true
+    },
+    "disable_heads_up": [
+      "_comment: Disable pop-up notifications for non-essential apps"
+    ]
+  },
+  "usage_limits": {
+    "_comment": "Android Digital Wellbeing app timers, set via ADB where possible.",
+    "browser_daily_minutes": 120,
+    "total_screen_daily_minutes": 240
+  },
+  "launcher": {
+    "_comment": "Minimal launcher config. Essential apps on home screen only.",
+    "home_screen_apps": [
+      "phone",
+      "messages",
+      "browser",
+      "maps",
+      "clock",
+      "notes",
+      "calculator",
+      "files",
+      "camera",
+      "resources_shortcut"
+    ],
+    "hide_app_drawer_clutter": true
+  },
+  "welcome": {
+    "wallpaper": "assets/wallpaper-cognitive-os.png",
+    "first_boot_message": "This device was set up to help you focus on what matters. Apps and bookmarks for jobs, services, education, and budgeting are on your home screen. No social media. No ads. Just tools.\n\nIf you need help: check the Resources folder in your bookmarks."
+  }
+}
