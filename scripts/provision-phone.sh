@@ -324,6 +324,17 @@ adb_cmd push "$WELCOME" /sdcard/Welcome.txt 2>/dev/null || true
 rm -f "$WELCOME"
 log "  Welcome note pushed to /sdcard/Welcome.txt"
 
+# Lock screen owner info
+LOCKSCREEN_MSG=$(jq -r ".${LOCALE}.lockscreen_message // empty" "$RESOURCES_CONFIG" 2>/dev/null)
+if [[ -z "$LOCKSCREEN_MSG" ]]; then
+    LOCKSCREEN_MSG="Cognitive OS | ARX Foundation — If found: Switchpoint CRC, 948 N 1300 W, St. George UT 84770, (435) 628-9310"
+fi
+adb_shell "settings put secure lock_screen_owner_info_enabled 1"
+adb_shell "settings put secure lock_screen_owner_info '${LOCKSCREEN_MSG}'"
+adb_shell "settings put global device_name 'Cognitive OS'"
+log "  Lock screen owner info set"
+log "  Device name: Cognitive OS"
+
 # Push getting started guide
 GUIDE="$ASSETS_DIR/GettingStarted.html"
 if [[ -f "$GUIDE" ]]; then
