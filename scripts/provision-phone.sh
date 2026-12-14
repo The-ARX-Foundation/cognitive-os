@@ -324,16 +324,20 @@ adb_cmd push "$WELCOME" /sdcard/Welcome.txt 2>/dev/null || true
 rm -f "$WELCOME"
 log "  Welcome note pushed to /sdcard/Welcome.txt"
 
-# Lock screen owner info
-LOCKSCREEN_MSG=$(jq -r ".${LOCALE}.lockscreen_message // empty" "$RESOURCES_CONFIG" 2>/dev/null)
-if [[ -z "$LOCKSCREEN_MSG" ]]; then
-    LOCKSCREEN_MSG="Cognitive OS | ARX Foundation — If found: Switchpoint CRC, 948 N 1300 W, St. George UT 84770, (435) 628-9310"
-fi
-adb_shell "settings put secure lock_screen_owner_info_enabled 1"
-adb_shell "settings put secure lock_screen_owner_info '${LOCKSCREEN_MSG}'"
+# Device name
 adb_shell "settings put global device_name 'Cognitive OS'"
-log "  Lock screen owner info set"
 log "  Device name: Cognitive OS"
+
+# Lock screen: on Samsung OneUI (Android 12+) the ADB secure settings for
+# lock_screen_owner_info are dead writes — LockSettingsService copies the value
+# once then uses its own internal store. Must be set through the Settings UI:
+#   Settings → Lock screen → Contact information
+# Also: do NOT set a PIN via adb — it blocks handoff to recipients.
+# Clear any PIN that might have been set during testing:
+adb_shell locksettings clear 2>/dev/null || true
+adb_shell locksettings set-disabled false 2>/dev/null || true
+log "  Lock cleared (swipe-to-unlock) — recipient sets their own PIN"
+warn "  MANUAL: Set contact info via Settings → Lock screen → Contact information"
 
 # Push getting started guide
 GUIDE="$ASSETS_DIR/GettingStarted.html"
@@ -361,12 +365,14 @@ echo ""
 log "Provisioning complete."
 echo ""
 echo "Manual steps remaining:"
-echo "  1. Open GettingStarted.html in browser — walks through everything"
-echo "  2. Open F-Droid → update repos → install apps from whitelist"
-echo "  3. Set wallpaper (if pushed)"
-echo "  4. Open browser → set Resources.html as homepage"
-echo "  5. Configure DND schedule in Settings → Sound → Do Not Disturb"
-echo "  6. Set default launcher (if using minimal launcher)"
-echo "  7. Download offline maps for region in OsmAnd/Organic Maps"
+echo "  1. Settings → Lock screen → Contact information → enter return-to info"
+echo "  2. Open GettingStarted.html in browser — walks through everything"
+echo "  3. Open F-Droid → update repos → install apps from whitelist"
+echo "  4. Set Cognitive OS launcher as default home (prompted on first open)"
+echo "  5. Set wallpaper (if pushed)"
+echo "  6. Open browser → set Resources.html as homepage"
+echo "  7. Configure DND schedule in Settings → Sound → Do Not Disturb"
+echo "  8. Download offline maps for region in OsmAnd/Organic Maps"
+echo "  9. Recipient sets their own PIN: Settings → Lock screen → Screen lock type"
 echo ""
 log "Device: $DEVICE_MODEL | Locale: $LOCALE | $(date '+%Y-%m-%d %H:%M')"
