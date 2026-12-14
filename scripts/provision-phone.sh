@@ -316,6 +316,21 @@ else
     log "  No wallpaper found at assets/wallpaper-cognitive-os.png (optional)"
 fi
 
+# Lock screen contact wallpaper — generated or pre-built
+LOCKSCREEN_GEN="$SCRIPT_DIR/generate-lockscreen.sh"
+LOCKSCREEN_IMG="$ASSETS_DIR/lockscreen-contact.png"
+if command -v convert &>/dev/null && [[ -f "$LOCKSCREEN_GEN" ]]; then
+    bash "$LOCKSCREEN_GEN" --output "$LOCKSCREEN_IMG" 2>/dev/null
+    log "  Generated lock screen contact wallpaper"
+fi
+if [[ -f "$LOCKSCREEN_IMG" ]]; then
+    adb_cmd push "$LOCKSCREEN_IMG" /sdcard/Pictures/lockscreen-contact.png 2>/dev/null
+    log "  Pushed lockscreen-contact.png to device"
+    # On AOSP devices (not Samsung) try setting directly; Samsung uses the baked-in launcher resource
+    cat "$LOCKSCREEN_IMG" | adb_raw shell cmd wallpaper set-wallpaper --lock 2>/dev/null && \
+        log "  Lock screen wallpaper set via cmd wallpaper" || true
+fi
+
 # Push welcome note
 WELCOME="/tmp/cognitive-os-welcome.txt"
 WELCOME_MSG=$(jq -r '.welcome.first_boot_message // "This device was set up to help you focus."' "$FOCUS_CONFIG" 2>/dev/null)
