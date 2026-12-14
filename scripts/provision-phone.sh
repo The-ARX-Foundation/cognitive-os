@@ -328,15 +328,12 @@ log "  Welcome note pushed to /sdcard/Welcome.txt"
 adb_shell "settings put global device_name 'Cognitive OS'"
 log "  Device name: Cognitive OS"
 
-# Lock screen: on Samsung OneUI (Android 12+) the ADB secure settings for
-# lock_screen_owner_info are dead writes — LockSettingsService copies the value
-# once then uses its own internal store. Must be set through the Settings UI:
-#   Settings → Lock screen → Contact information
-# Also: do NOT set a PIN via adb — it blocks handoff to recipients.
-# Clear any PIN that might have been set during testing:
+# Lock screen owner info: Samsung OneUI ignores ADB writes for
+# lock_screen_owner_info — must be set via Settings → Lock screen → Contact info.
+# PIN is set in Phase 7 after launcher activation.
 adb_shell locksettings clear 2>/dev/null || true
 adb_shell locksettings set-disabled false 2>/dev/null || true
-log "  Lock cleared (swipe-to-unlock) — recipient sets their own PIN"
+log "  Lock cleared (PIN set in Phase 7)"
 warn "  MANUAL: Set contact info via Settings → Lock screen → Contact information"
 
 # Push getting started guide
@@ -360,6 +357,39 @@ adb_shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:
 
 echo ""
 
+# ─── Phase 7: Activate Cognitive OS launcher ─────────────────────────────
+
+COGOS_PKG="org.thearxfoundation.cognitiveos.launcher.debug"
+COGOS_ACTIVITY="$COGOS_PKG/com.github.codeworkscreativehub.mlauncher.MainActivity"
+
+if adb_shell_read pm list packages 2>/dev/null | grep -q "package:$COGOS_PKG"; then
+    log "Phase 7: Activating Cognitive OS launcher..."
+
+    # Launch the app to trigger ContentProvider → seeds defaults
+    adb_shell am start -n "$COGOS_ACTIVITY" 2>/dev/null || true
+    sleep 3
+
+    # Set as default home
+    adb_shell cmd package set-home-activity "$COGOS_ACTIVITY" 2>/dev/null || true
+    log "  Set as default home"
+
+    # Verify defaults were seeded
+    SEEDED=$(adb_shell_read run-as "$COGOS_PKG" cat shared_prefs/app.mlauncher.prefs.xml 2>/dev/null | grep -c "COGNITIVE_OS_SEEDED" || true)
+    if [[ "$SEEDED" -ge 1 ]]; then
+        log "  Defaults seeded: HOME_LOCKED, 4 apps (F-Droid, Aurora Store, Phone, Files)"
+    else
+        warn "  Defaults may not have seeded — check manually"
+    fi
+
+    # Set a default PIN (recipient changes it)
+    adb_shell locksettings set-pin 0000 2>/dev/null || true
+    log "  PIN set to 0000 (recipient must change via Settings → Lock screen)"
+else
+    log "Phase 7: Cognitive OS launcher not installed — skipping activation"
+fi
+
+echo ""
+
 # ─── Done ──────────────────────────────────────────────────────────────────
 
 log "Provisioning complete."
@@ -368,11 +398,10 @@ echo "Manual steps remaining:"
 echo "  1. Settings → Lock screen → Contact information → enter return-to info"
 echo "  2. Open GettingStarted.html in browser — walks through everything"
 echo "  3. Open F-Droid → update repos → install apps from whitelist"
-echo "  4. Set Cognitive OS launcher as default home (prompted on first open)"
-echo "  5. Set wallpaper (if pushed)"
-echo "  6. Open browser → set Resources.html as homepage"
-echo "  7. Configure DND schedule in Settings → Sound → Do Not Disturb"
-echo "  8. Download offline maps for region in OsmAnd/Organic Maps"
-echo "  9. Recipient sets their own PIN: Settings → Lock screen → Screen lock type"
+echo "  4. Set wallpaper (if pushed)"
+echo "  5. Open browser → set Resources.html as homepage"
+echo "  6. Configure DND schedule in Settings → Sound → Do Not Disturb"
+echo "  7. Download offline maps for region in OsmAnd/Organic Maps"
+echo "  8. Recipient changes PIN: Settings → Lock screen → Screen lock type (current: 0000)"
 echo ""
 log "Device: $DEVICE_MODEL | Locale: $LOCALE | $(date '+%Y-%m-%d %H:%M')"
