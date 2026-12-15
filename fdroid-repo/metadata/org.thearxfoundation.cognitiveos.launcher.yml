@@ -1,0 +1,15 @@
+AuthorName: The ARX Foundation
+Categories:
+- System
+CurrentVersionCode: 2147483647
+IssueTracker: https://github.com/The-ARX-Foundation/mLauncher/issues
+License: GPL-3.0-only
+Name: Cognitive OS Launcher
+SourceCode: https://github.com/The-ARX-Foundation/mLauncher
+Summary: Minimal launcher for Cognitive OS provisioned devices
+WebSite: https://thearxfoundation.org
+Description: >-
+  A minimal, text-based launcher for smartphones donated through
+  Cognitive OS (Nielson Zoltan). Enforces app whitelist, sets lock
+  screen contact info, and provides a clean home screen with four
+  configurable app shortcuts.

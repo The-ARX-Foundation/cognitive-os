@@ -2,3 +2,7 @@ backups/
 *.apk
 mLauncher/
 keystore/
+fdroid-repo/keystore.p12
+fdroid-repo/repo/
+headwind-mdm/.env
+headwind-mdm/volumes/

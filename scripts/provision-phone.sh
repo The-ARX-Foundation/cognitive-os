@@ -374,10 +374,19 @@ echo ""
 
 # ─── Phase 7: Activate Cognitive OS launcher ─────────────────────────────
 
-COGOS_PKG="org.thearxfoundation.cognitiveos.launcher.debug"
+# Detect Cognitive OS package — release or debug
+COGOS_PKG_RELEASE="org.thearxfoundation.cognitiveos.launcher"
+COGOS_PKG_DEBUG="${COGOS_PKG_RELEASE}.debug"
+if adb_shell_read pm list packages 2>/dev/null | grep -q "package:$COGOS_PKG_RELEASE$"; then
+    COGOS_PKG="$COGOS_PKG_RELEASE"
+elif adb_shell_read pm list packages 2>/dev/null | grep -q "package:$COGOS_PKG_DEBUG"; then
+    COGOS_PKG="$COGOS_PKG_DEBUG"
+else
+    COGOS_PKG=""
+fi
 COGOS_ACTIVITY="$COGOS_PKG/com.github.codeworkscreativehub.mlauncher.MainActivity"
 
-if adb_shell_read pm list packages 2>/dev/null | grep -q "package:$COGOS_PKG"; then
+if [[ -n "$COGOS_PKG" ]]; then
     log "Phase 7: Activating Cognitive OS launcher..."
 
     # Launch the app to trigger ContentProvider → seeds defaults
@@ -402,6 +411,40 @@ if adb_shell_read pm list packages 2>/dev/null | grep -q "package:$COGOS_PKG"; t
 else
     log "Phase 7: Cognitive OS launcher not installed — skipping activation"
 fi
+
+echo ""
+
+# ─── Phase 8: Level 2 lockdown ───────────────────────────────────────────
+
+log "Phase 8: Level 2 lockdown..."
+
+# Disable Samsung launcher so it can't be switched back
+SAMSUNG_LAUNCHER="com.sec.android.app.launcher"
+if adb_shell_read pm list packages -e 2>/dev/null | grep -q "package:$SAMSUNG_LAUNCHER"; then
+    adb_shell pm disable-user --user 0 "$SAMSUNG_LAUNCHER" 2>/dev/null && \
+        log "  Disabled Samsung launcher" || warn "  Failed to disable Samsung launcher"
+else
+    log "  Samsung launcher already disabled or not present"
+fi
+
+# Disable developer options
+adb_shell settings put global development_settings_enabled 0 2>/dev/null
+log "  Developer options disabled"
+
+# Disable Play Store (if still enabled)
+PLAY_STORE="com.android.vending"
+if adb_shell_read pm list packages -e 2>/dev/null | grep -q "package:$PLAY_STORE"; then
+    adb_shell pm disable-user --user 0 "$PLAY_STORE" 2>/dev/null && \
+        log "  Disabled Google Play Store" || warn "  Failed to disable Play Store"
+fi
+
+# Disable package installer (prevents sideloading without ADB)
+# Note: Commented out — this blocks F-Droid from installing updates.
+# Uncomment for maximum lockdown (only ADB can install).
+# adb_shell pm disable-user --user 0 com.google.android.packageinstaller 2>/dev/null
+
+log "  Settings lock: enabled via SETTINGS_LOCKED in launcher defaults"
+log "  Recipients need PIN/biometric to access Settings through the launcher"
 
 echo ""
 
